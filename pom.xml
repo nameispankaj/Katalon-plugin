@@ -1,0 +1,44 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.yourcompany.katalon</groupId>
+  <artifactId>url-to-testcase-plugin</artifactId>
+  <version>1.0.0</version>
+  <packaging>bundle</packaging>
+
+  <properties>
+    <java.version>11</java.version>
+    <katalon.api.version>1.0.0</katalon.api.version>
+  </properties>
+
+  <dependencies>
+    <!-- Katalon plugin API -->
+    <dependency>
+      <groupId>com.katalon.platform</groupId>
+      <artifactId>com.katalon.platform.api</artifactId>
+      <version>${katalon.api.version}</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.felix</groupId>
+        <artifactId>maven-bundle-plugin</artifactId>
+        <version>5.1.8</version>
+        <extensions>true</extensions>
+        <configuration>
+          <instructions>
+            <Bundle-SymbolicName>com.yourcompany.katalon.urltotestcase</Bundle-SymbolicName>
+            <Bundle-Name>URL to Test Case Plugin</Bundle-Name>
+            <Bundle-Version>1.0.0</Bundle-Version>
+            <Export-Package>com.yourcompany.katalon</Export-Package>
+          </instructions>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
